@@ -15,7 +15,9 @@
             <x-nav-link href="/kontak" :active="request()->is('kontak')">Kontak</x-nav-link>
             <x-nav-link href="/student" :active="request()->is('student')">Student</x-nav-link>
             <x-nav-link href="/guardian" :active="request()->is('guardian')">Guardian</x-nav-link>
-            <x-nav-link href="/clashroom" :active="request()->is('clashroom')">Clashroom</x-nav-link>
+            <x-nav-link href="/clashroom" :active="request()->is('clashroom')">Classroom</x-nav-link>
+             <x-nav-link href="/teacher" :active="request()->is('teacher')">Teacher</x-nav-link>
+               <x-nav-link href="/subject" :active="request()->is('teacher')">Subject</x-nav-link>
             </div>
           </div>
         </div>
