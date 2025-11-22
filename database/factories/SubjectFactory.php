@@ -12,12 +12,11 @@ class SubjectFactory extends Factory
 {
     public function definition(): array
     {
+      $name = $this->faker->unique()->randomElement(['WEB DEVELOPMENT', 'GAME DEVELOPMENT', 'MOBILE DEVELOPMENT', 'DESKTOP DEVELOPMENT', 'AI ENGINEERING']);
+
         return [
-            'teacher_id' => Teacher::factory(),
-            'subject_name' => $this->faker->randomElement(['Mobile Development', 'Web Development','Game Development',  'Informatika',
-                'Internet of Things' ]),
-                       
-            'deskripsi' => $this->faker->sentence(8),
+            'name' => $name,
+            'description' => $this->faker->sentence(),
         ];
                 
            

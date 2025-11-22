@@ -3,6 +3,7 @@
 namespace Database\Factories;
 
 use Illuminate\Database\Eloquent\Factories\Factory;
+use App\Models\Subject;
 
 /**
  * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Teacher>
@@ -18,10 +19,11 @@ class TeacherFactory extends Factory
     {
         return [
              
-         'name_id' => $this->faker->unique()->randomElement([ 'pak aji', 'pak fahmi','pak doni', 'pak dwi', 'pak agus']),
-         'subject_id' => $this->faker->unique()->randomElement([ 'mobile dev', 'web dev', 'game dev', 'informatika', 'iot']),
-            'phone'   => $this->faker->unique()->phoneNumber(),
-            'address' => $this->faker->address()
+       'name' => $this->faker->name(),
+            'subject_id' => Subject::factory(),
+            'phone' => $this->faker->phoneNumber(),
+            'email' => $this->faker->unique()->safeEmail(),
+            'address' => $this->faker->address(),
         ];
     }
 }

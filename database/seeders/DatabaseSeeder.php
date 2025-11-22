@@ -23,11 +23,8 @@ class DatabaseSeeder extends Seeder
 
       //  Student::factory(15)->create();
         Guardian::factory(15)->create();
-        Clashroom::factory(2);
-        Teacher::factory(5);
-        Subject::factory(5)
-        ->hasStudents(5)
-        ->create();
+        Clashroom::factory(2)->hasStudent(5)->create();
+        Teacher::factory(5)->hasSubject(1)->create();
 
         // User::factory()->create([
         //     'name' => 'Test User',

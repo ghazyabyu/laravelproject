@@ -11,6 +11,6 @@ class Clashroom extends Model
     use HasFactory;
 
     public function students(){
-        return $this->hasMany(Student::class,'classroom_id');
+        return $this->hasMany(Student::class,'clashroom_id');
     }
 }

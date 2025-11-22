@@ -22,3 +22,7 @@ Route::get('/clashroom', [ClashroomController::class, 'classroom']);
 Route::get('/teacher', [TeacherController::class, 'teacher']);
 Route::get('/subject', [SubjectController::class, 'subject']);
 
+Route::get('/dashboard', function () {
+    return view('admin.dashboard');
+});
+

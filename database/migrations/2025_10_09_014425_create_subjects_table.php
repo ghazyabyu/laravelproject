@@ -13,9 +13,8 @@ return new class extends Migration
     {
         Schema::create('subjects', function (Blueprint $table) {
             $table->id();
-             $table->integer('name_id');
-              $table->integer('subject_id');
-               $table->string('deskripsi');
+            $table->string('name');
+            $table->string('description');
             $table->timestamps();
         });
     }

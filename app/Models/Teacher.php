@@ -9,10 +9,12 @@ class Teacher extends Model
 {
     /** @use HasFactory<\Database\Factories\TeacherFactory> */
     use HasFactory;
+
+     protected $with = ['subject'];
     
      public function teachers(){
-        return $this->hasMany(Subject::class,'name_id');
-          return $this->hasMany(Subject::class,'subject_id');
+
+          return $this->belongsTo(Subject::class,'subject_id');
       
     }
 }

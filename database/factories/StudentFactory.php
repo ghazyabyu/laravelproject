@@ -18,7 +18,7 @@ class StudentFactory extends Factory
     public function definition(): array
     {
         return [
-            'nama' => $this->faker->name(),
+            'name' => $this->faker->name(),
             'birthday' => $this->faker->date(),
             'classroom_id' => Clashroom::factory(),
             'gender' => $this->faker->randomElement(['Laki-Laki', 'Perempuan']),

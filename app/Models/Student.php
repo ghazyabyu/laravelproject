@@ -10,7 +10,9 @@ class Student extends Model
     /** @use HasFactory<\Database\Factories\StudentFactory> */
     use HasFactory;
 
-    public function classroom() {
-        return $this->belongsTo(Clashroom::class,'classroom_id');
+    protected $with = ['clashroom'];
+
+    public function clashroom() {
+        return $this->belongsTo(Clashroom::class,'clashroom_id');
     }
 }

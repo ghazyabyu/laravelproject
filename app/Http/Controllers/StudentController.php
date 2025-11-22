@@ -20,6 +20,7 @@ class StudentController extends Controller
         // ];
 
         $students = \App\Models\Student::all();
+        
         return view('student', ['title' => "Student",'students' => $students]);
 
     }
