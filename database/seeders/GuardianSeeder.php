@@ -13,7 +13,6 @@ class GuardianSeeder extends Seeder
      */
     public function run(): void
     {
-         Guardian::factory(15)->create();
-
+        Guardian::factory(15)->create();
     }
 }

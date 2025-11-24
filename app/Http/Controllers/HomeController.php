@@ -6,8 +6,8 @@ use Illuminate\Http\Request;
 
 class HomeController extends Controller
 {
-        public function home ()
+    public function index()
     {
-        return view('home',  ['title' => "Home"]);
+        return view('home', ['title' => "Home"]);
     }
 }

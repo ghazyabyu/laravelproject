@@ -6,8 +6,13 @@ use Illuminate\Http\Request;
 
 class KontakController extends Controller
 {
-    public function kontak()
+    public function index()
     {
-        return view('kontak',  ['title' => "Kontak"]);
+        $data = [
+        'email' => 'test@gmail.com',
+        'no_hp' => '08263538365',
+        'alamat' => 'Banyumas',
+    ];
+    return view('kontak', $data, ['title' => "Contact"]);
     }
 }

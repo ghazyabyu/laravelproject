@@ -3,18 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ $title ?? 'Admin Panel' }}</title>
-    <style>[x-cloak]{display:none!important}</style>
-    @vite(['resources/css/app.css','resources/js/app.js'])
-    <script src="//unpkg.com/alpinejs" defer></script>
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    <title>Dashboard</title>
 </head>
-<body class="bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100">
-    <x-admin.sidebar />
-    <div class="md:ml-64 min-h-screen flex flex-col">
+<body>
+    <div class="antialiased bg-gray-50 dark:bg-gray-900">
         <x-admin.navbar />
-        <main class="flex-1 p-6 max-w-7xl mx-auto w-full pt-8">
-            {{ $slot }}
+
+        <x-admin.sidebar />
+
+        <main class="p-4 md:ml-64 h-auto pt-20 bg-gray-50 dark:bg-gray-900 min-h-screen">
+            <div class="bg-white dark:bg-gray-800 rounded-lg shadow p-6">
+                {{ $slot }}
+            </div>
         </main>
+
     </div>
 </body>
 </html>

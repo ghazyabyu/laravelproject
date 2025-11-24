@@ -10,9 +10,12 @@ class Subject extends Model
     /** @use HasFactory<\Database\Factories\SubjectFactory> */
     use HasFactory;
 
+    protected $fillable = [
+        'name',
+        'description'
+    ];
 
-         public function teacher()
-    {
-        return $this->hasOne(Teacher::class, 'teacher_id');
+    public function teachers(){
+        return $this->hasOne(Teacher::class, 'subject_id');
     }
 }

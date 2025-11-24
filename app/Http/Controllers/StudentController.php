@@ -3,26 +3,18 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\Student;
 
 class StudentController extends Controller
 {
     /**
      * Display a listing of the resource.
-     */ 
+     */
     public function index()
     {
-        // $students = [
-        //     ['id' => 1, 'nama' => 'Rengga','kelas' => '11 PPLG 2', 'email' => 'RegHan@gmail.com', 'alamat' => 'Megawon'],
-        //     ['id' => 2, 'nama' => 'Awan','kelas' => '11 PPLG 2', 'email' => 'Mendung@gmail.com', 'alamat' => 'Solo'],
-        //     ['id' => 3, 'nama' => 'Egga','kelas' => '11 PPLG 2', 'email' => 'Eggs@gmail.com', 'alamat' => 'Jepara'],
-        //     ['id' => 4, 'nama' => 'Dafi','kelas' => '11 PPLG 2', 'email' => 'Paruq@gmail.com', 'alamat' => 'Besito'],
-        //     ['id' => 5, 'nama' => 'Danis','kelas' => '11 PPLG 2', 'email' => 'Dns@gmail.com', 'alamat' => 'Megawon'],
-        // ];
+        $studentsList = Student::all();
 
-        $students = \App\Models\Student::all();
-        
-        return view('student', ['title' => "Student",'students' => $students]);
-
+        return view('student', ['title' => "Student", 'studentsList' => $studentsList]);
     }
 
     /**

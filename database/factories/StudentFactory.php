@@ -3,7 +3,7 @@
 namespace Database\Factories;
 
 use Illuminate\Database\Eloquent\Factories\Factory;
-use App\Models\Clashroom;
+use App\Models\Classroom;
 
 /**
  * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Student>
@@ -18,13 +18,13 @@ class StudentFactory extends Factory
     public function definition(): array
     {
         return [
-            'name' => $this->faker->name(),
-            'birthday' => $this->faker->date(),
-            'classroom_id' => Clashroom::factory(),
-            'gender' => $this->faker->randomElement(['Laki-Laki', 'Perempuan']),
-            'kelas' => $this->faker->randomElement([ '11 RPL 2', '11 RPL 1']),
+            'nama' => $this->faker->name(),
+            'classroom_id' => Classroom::factory(),
+            'address' => $this->faker->address(),
+            'phone' => $this->faker->phoneNumber(),
             'email' => $this->faker->unique()->safeEmail(),
-            'alamat' => $this->faker->address(),
+            'date_of_birth' => $this->faker->date(),
+            'gender' => $this->faker->randomElement(['Laki-laki', 'Perempuan']),
         ];
     }
 }
