@@ -13,6 +13,46 @@
         </button>
     </div>
 
+    <!-- Success Message -->
+    @if(session('success'))
+    <div class="mb-4 p-4 rounded-lg bg-green-100 dark:bg-green-900/30 border border-green-400 dark:border-green-700">
+        <p class="text-sm text-green-700 dark:text-green-300">{{ session('success') }}</p>
+    </div>
+    @endif
+
+    <!-- Search Box -->
+    <div class="mb-6">
+        <form action="{{ route('admin.guardian.index') }}" method="GET" class="flex flex-col md:flex-row gap-3">
+            <div class="relative flex-1">
+                <input 
+                    type="text" 
+                    name="search" 
+                    value="{{ request('search') }}"
+                    placeholder="Cari nama, email, telepon, atau pekerjaan..." 
+                    class="w-full px-4 py-2.5 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                >
+                <svg xmlns="http://www.w3.org/2000/svg" class="absolute right-3 top-3 h-5 w-5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+            </div>
+            <button type="submit" class="px-6 py-2.5 bg-blue-600 hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600 text-white rounded-lg font-medium transition shadow">
+                Cari
+            </button>
+            @if(request('search'))
+                <a href="{{ route('admin.guardian.index') }}" class="px-6 py-2.5 bg-gray-500 hover:bg-gray-600 dark:bg-gray-600 dark:hover:bg-gray-700 text-white rounded-lg font-medium transition shadow">
+                    Reset
+                </a>
+            @endif
+        </form>
+        
+        @if(request('search'))
+        <p class="text-gray-600 dark:text-gray-400 mt-3 text-sm">
+            Menampilkan hasil pencarian untuk: <span class="font-semibold text-gray-900 dark:text-gray-100">"{{ request('search') }}"</span>
+            <span class="text-blue-600 dark:text-blue-400">({{ $guardiansList->total() }} data ditemukan)</span>
+        </p>
+        @endif
+    </div>
+
     <!-- Table -->
     <div class="w-full overflow-x-auto">
         <div
@@ -36,7 +76,7 @@
 
                 <tbody
                     class="bg-white dark:bg-gray-900 divide-y divide-gray-200 dark:divide-gray-700">
-                    @foreach ($guardiansList as $guardian)
+                    @forelse ($guardiansList as $guardian)
                         <tr class="hover:bg-blue-100 dark:hover:bg-blue-900/30 transition-all">
                             <td class="px-4 py-4 font-medium text-gray-900 dark:text-gray-100">
                                 {{ $loop->iteration + ($guardiansList->currentPage() - 1) * $guardiansList->perPage() }}
@@ -97,7 +137,29 @@
                             </td>
 
                         </tr>
-                    @endforeach
+                    @empty
+                        <tr>
+                            <td colspan="8" class="px-4 py-8 text-center text-gray-500 dark:text-gray-400">
+                                @if(request('search'))
+                                    <div class="flex flex-col items-center justify-center">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 text-gray-400 mb-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                                        </svg>
+                                        <p class="text-lg font-medium">Tidak ada data yang ditemukan</p>
+                                        <p class="text-sm mt-1">Pencarian untuk "{{ request('search') }}" tidak menghasilkan data</p>
+                                    </div>
+                                @else
+                                    <div class="flex flex-col items-center justify-center">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 text-gray-400 mb-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                                        </svg>
+                                        <p class="text-lg font-medium">Belum ada data guardian</p>
+                                        <p class="text-sm mt-1">Klik tombol "Add Guardian" untuk menambah data</p>
+                                    </div>
+                                @endif
+                            </td>
+                        </tr>
+                    @endforelse
                 </tbody>
             </table>
         </div>

@@ -12,9 +12,22 @@ class AdminStudentController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $studentsList = Student::with('classroom')->paginate(10);
+        $search = $request->input('search');
+        
+        $studentsList = Student::with('classroom')
+            ->when($search, function($query, $search) {
+                return $query->where('nama', 'like', "%{$search}%")
+                            ->orWhere('email', 'like', "%{$search}%")
+                            ->orWhere('phone', 'like', "%{$search}%")
+                            ->orWhereHas('classroom', function($q) use ($search) {
+                                $q->where('nama', 'like', "%{$search}%");
+                            });
+            })
+            ->paginate(5)
+            ->withQueryString();
+        
         $classroomsList = Classroom::all();
 
         return view('admin.student.index', compact('studentsList', 'classroomsList'));

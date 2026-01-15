@@ -12,6 +12,46 @@
         </button>
     </div>
 
+    <!-- Success Message -->
+    @if(session('success'))
+    <div class="mb-4 p-4 rounded-lg bg-green-100 dark:bg-green-900/30 border border-green-400 dark:border-green-700">
+        <p class="text-sm text-green-700 dark:text-green-300">{{ session('success') }}</p>
+    </div>
+    @endif
+
+    <!-- Search Box -->
+    <div class="mb-6">
+        <form action="{{ route('admin.teacher.index') }}" method="GET" class="flex flex-col md:flex-row gap-3">
+            <div class="relative flex-1">
+                <input 
+                    type="text" 
+                    name="search" 
+                    value="{{ request('search') }}"
+                    placeholder="Cari nama, email, telepon, atau mata pelajaran..." 
+                    class="w-full px-4 py-2.5 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                >
+                <svg xmlns="http://www.w3.org/2000/svg" class="absolute right-3 top-3 h-5 w-5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+            </div>
+            <button type="submit" class="px-6 py-2.5 bg-blue-600 hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600 text-white rounded-lg font-medium transition shadow">
+                Cari
+            </button>
+            @if(request('search'))
+                <a href="{{ route('admin.teacher.index') }}" class="px-6 py-2.5 bg-gray-500 hover:bg-gray-600 dark:bg-gray-600 dark:hover:bg-gray-700 text-white rounded-lg font-medium transition shadow">
+                    Reset
+                </a>
+            @endif
+        </form>
+        
+        @if(request('search'))
+        <p class="text-gray-600 dark:text-gray-400 mt-3 text-sm">
+            Menampilkan hasil pencarian untuk: <span class="font-semibold text-gray-900 dark:text-gray-100">"{{ request('search') }}"</span>
+            <span class="text-blue-600 dark:text-blue-400">({{ $teachersList->total() }} data ditemukan)</span>
+        </p>
+        @endif
+    </div>
+
     <!-- Table -->
     <div class="w-full overflow-x-auto">
         <div class="inline-block min-w-full overflow-visible rounded-xl shadow border border-gray-300 dark:border-gray-700 pb-16">
@@ -30,10 +70,12 @@
                 </thead>
 
                 <tbody class="bg-white dark:bg-gray-900 divide-y divide-gray-200 dark:divide-gray-700">
-                    @foreach ($teachersList as $teacher)
+                    @forelse ($teachersList as $teacher)
                         <tr class="hover:bg-blue-100 dark:hover:bg-blue-900/30 transition-all">
 
-                            <td class="px-4 py-4 font-medium text-gray-900 dark:text-gray-100">{{ $loop->iteration }}</td>
+                            <td class="px-4 py-4 font-medium text-gray-900 dark:text-gray-100">
+                                {{ $loop->iteration + ($teachersList->currentPage() - 1) * $teachersList->perPage() }}
+                            </td>
                             <td class="px-4 py-4 text-gray-800 dark:text-gray-300">{{ $teacher->name }}</td>
                             <td class="px-4 py-4 text-gray-800 dark:text-gray-300">{{ $teacher->subject->name ?? '-' }}</td>
                             <td class="px-4 py-4 text-gray-800 dark:text-gray-300">{{ $teacher->email }}</td>
@@ -83,9 +125,41 @@
                             </td>
 
                         </tr>
-                    @endforeach
+                    @empty
+                        <tr>
+                            <td colspan="7" class="px-4 py-8 text-center text-gray-500 dark:text-gray-400">
+                                @if(request('search'))
+                                    <div class="flex flex-col items-center justify-center">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 text-gray-400 mb-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                                        </svg>
+                                        <p class="text-lg font-medium">Tidak ada data yang ditemukan</p>
+                                        <p class="text-sm mt-1">Pencarian untuk "{{ request('search') }}" tidak menghasilkan data</p>
+                                    </div>
+                                @else
+                                    <div class="flex flex-col items-center justify-center">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 text-gray-400 mb-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z" />
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+                                        </svg>
+                                        <p class="text-lg font-medium">Belum ada data guru</p>
+                                        <p class="text-sm mt-1">Klik tombol "Add Teacher" untuk menambah data</p>
+                                    </div>
+                                @endif
+                            </td>
+                        </tr>
+                    @endforelse
                 </tbody>
             </table>
+        </div>
+
+        <!-- Pagination -->
+        <div class="mt-4">
+            {{ $teachersList->links('pagination::tailwind') }}
+        </div>
+
+        <div class="mt-2 text-xs text-gray-500 dark:text-gray-400 text-center lg:hidden">
+            ← Geser ke kanan untuk melihat kolom lainnya →
         </div>
     </div>
 

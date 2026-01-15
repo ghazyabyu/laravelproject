@@ -12,9 +12,20 @@ class AdminGuardianController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $guardiansList = Guardian::paginate(10);
+        $search = $request->input('search');
+        
+        $guardiansList = Guardian::query()
+            ->when($search, function($query, $search) {
+                return $query->where('nama', 'like', "%{$search}%")
+                            ->orWhere('email', 'like', "%{$search}%")
+                            ->orWhere('phone', 'like', "%{$search}%")
+                            ->orWhere('job', 'like', "%{$search}%");
+            })
+            ->paginate(5)
+            ->withQueryString();
+        
         return view('admin.guardian.index', compact('guardiansList'));
     }
 

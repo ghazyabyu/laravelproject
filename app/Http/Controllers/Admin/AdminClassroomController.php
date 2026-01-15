@@ -4,7 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
-use Illuminate\Validation\Rule; // ✅ Tambahkan ini
+use Illuminate\Validation\Rule;
 use App\Models\Classroom;
 
 class AdminClassroomController extends Controller
@@ -67,7 +67,7 @@ class AdminClassroomController extends Controller
                 'required',
                 'string',
                 'max:255',
-                Rule::unique('classrooms')->ignore($id), // ✅ Sudah benar
+                Rule::unique('classrooms')->ignore($id), 
             ],
         ]);
 

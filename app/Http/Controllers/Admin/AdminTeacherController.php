@@ -12,9 +12,22 @@ class AdminTeacherController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $teachersList = Teacher::with('subject')->get();
+        $search = $request->input('search');
+        
+        $teachersList = Teacher::with('subject')
+            ->when($search, function($query, $search) {
+                return $query->where('name', 'like', "%{$search}%")
+                            ->orWhere('email', 'like', "%{$search}%")
+                            ->orWhere('phone', 'like', "%{$search}%")
+                            ->orWhereHas('subject', function($q) use ($search) {
+                                $q->where('name', 'like', "%{$search}%");
+                            });
+            })
+            ->paginate(5)
+            ->withQueryString();
+        
         $subjectsList = Subject::all();
 
         return view('admin.teacher.index', compact('teachersList', 'subjectsList'));
